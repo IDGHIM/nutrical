@@ -1,0 +1,154 @@
+/* ═══════════════════════════════════════════════════
+   NUTRICAL — GLOBAL DESIGN SYSTEM
+   Sporty & Énergique — Dark Athletic Theme
+═══════════════════════════════════════════════════ */
+
+:root {
+  --blk:    #080b0f;
+  --blk2:   #0e1318;
+  --blk3:   #141b24;
+  --blk4:   #1a2330;
+  --border: #1f2d3d;
+  --border2:#2a3d52;
+
+  /* SPORT PALETTE */
+  --fire:       #ff3d00;
+  --fire2:      #ff6a00;
+  --fire-glow:  rgba(255, 61, 0, 0.28);
+  --cyan:       #00e5ff;
+  --cyan2:      #00b8d4;
+  --cyan-glow:  rgba(0, 229, 255, 0.22);
+  --lime:       #c6ff00;
+  --lime2:      #aeea00;
+  --lime-glow:  rgba(198, 255, 0, 0.22);
+  --purple:     #d500f9;
+  --purple-glow:rgba(213, 0, 249, 0.22);
+  --white:      #f0f4f8;
+  --muted:      #6b8099;
+  --muted2:     #3d5266;
+
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+
+  --transition: 0.18s ease;
+}
+
+/* ─── RESET ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--blk);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Diagonal lines texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 40px,
+    rgba(255, 61, 0, 0.012) 40px,
+    rgba(255, 61, 0, 0.012) 41px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── SCROLLBAR ──────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted2); }
+
+/* ─── TYPOGRAPHY HELPERS ─────────────────────────── */
+.bebas { font-family: 'Bebas Neue', sans-serif; }
+.barlow-condensed { font-family: 'Barlow Condensed', sans-serif; }
+.label-caps {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ─── LAYOUT ─────────────────────────────────────── */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── ANIMATIONS ─────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(110%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px var(--fire-glow); }
+  50%       { box-shadow: 0 0 24px var(--fire-glow), 0 0 40px var(--fire-glow); }
+}
+
+.page-enter {
+  animation: fadeUp 0.28s ease both;
+}
+
+/* ─── DIVIDER ────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 18px 0;
+}
+
+/* ─── EMPTY STATE ────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted2);
+}
+.empty-state .emo {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+.empty-state p {
+  font-size: 13px;
+  font-weight: 600;
+}

@@ -1,0 +1,14 @@
+/* ═══════════════════════════════════════════════════
+   DASHBOARD PAGE STYLES
+═══════════════════════════════════════════════════ */
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mb28 { margin-bottom: 28px; }
+.mb20 { margin-bottom: 20px; }

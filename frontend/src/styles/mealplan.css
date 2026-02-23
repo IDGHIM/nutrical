@@ -1,0 +1,174 @@
+/* ═══════════════════════════════════════════════════
+   MEAL PLAN PAGE STYLES
+═══════════════════════════════════════════════════ */
+
+/* Layout 2 colonnes */
+.mealplan-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Sidebar historique */
+.mealplan-sidebar {
+  position: sticky;
+  top: 90px;
+}
+
+.history-card {
+  padding: 12px 14px;
+  background: var(--blk4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.history-card:hover {
+  border-color: var(--fire);
+  background: var(--blk3);
+}
+
+.history-card.active {
+  border-color: var(--fire);
+  background: var(--fire-glow);
+}
+
+.history-card-date {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.history-card-kcal {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: var(--fire);
+}
+
+.history-card-meals {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--muted2);
+}
+
+/* Main content */
+.mealplan-main {
+  min-width: 0;
+}
+
+/* Plan meal item */
+.plan-meal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--blk4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 7px;
+  transition: border-color var(--transition);
+}
+.plan-meal-item:hover { border-color: var(--border2); }
+.plan-meal-item-name  { font-weight: 700; font-size: 14px; }
+.plan-meal-item-note  { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.plan-meal-item-kcal  {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: var(--fire);
+  min-width: 50px;
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .mealplan-layout {
+    grid-template-columns: 1fr;
+  }
+  .mealplan-sidebar {
+    position: static;
+  }
+}
+
+/* Delete button in history card */
+.history-card {
+  display: flex;
+  align-items: center;
+}
+
+.history-card-delete {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.history-card-delete:hover {
+  background: rgba(255, 61, 0, 0.15);
+  color: var(--fire);
+}
+
+/* ─── PLAN CARD RENAME ───────────────────────────── */
+.history-card-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.history-card-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.history-card-name-input {
+  width: 100%;
+  background: var(--blk4);
+  border: 1px solid var(--fire);
+  border-radius: 4px;
+  color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 3px 7px;
+  margin-bottom: 4px;
+  outline: none;
+}
+
+.history-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.history-card-edit {
+  background: none;
+  border: none;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  opacity: 0.4;
+  transition: opacity var(--transition);
+  line-height: 1;
+}
+
+.history-card:hover .history-card-edit { opacity: 1; }

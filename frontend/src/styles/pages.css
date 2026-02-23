@@ -1,0 +1,114 @@
+/* ═══════════════════════════════════════════════════
+   PAGES — Weight, Journal, MealPlan, Coach, Profile
+═══════════════════════════════════════════════════ */
+
+/* ─── JOURNAL ────────────────────────────────────── */
+.journal-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.journal-date-input {
+  width: 170px;
+}
+
+/* ─── WEIGHT ─────────────────────────────────────── */
+.imc-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.imc-bar-segment-blue   { flex: 1.5; background: #3b82f6; }
+.imc-bar-segment-green  { flex: 2;   background: #22c55e; }
+.imc-bar-segment-yellow { flex: 1.5; background: #f59e0b; }
+.imc-bar-segment-red    { flex: 1;   background: #ef4444; }
+
+.imc-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--muted2);
+}
+
+.imc-legend {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* ─── COACH ──────────────────────────────────────── */
+.coach-card { height: 100%; }
+
+/* ─── PROFILE ────────────────────────────────────── */
+.profile-calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.profile-calc-item {
+  background: var(--blk4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  text-align: center;
+}
+
+.profile-formula {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.profile-formula strong { display: block; margin-bottom: 4px; }
+
+/* ─── PLAN REPAS ─────────────────────────────────── */
+.plan-meal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--blk4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 7px;
+}
+
+.plan-meal-item-name   { font-weight: 700; font-size: 14px; }
+.plan-meal-item-note   { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.plan-meal-item-qty    { font-size: 12px; color: var(--muted); font-weight: 700; }
+.plan-meal-item-kcal   {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  color: var(--fire);
+}
+
+/* ─── EMPTY / LOADING ────────────────────────────── */
+.page-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+}
+
+.spinner-lg {
+  width: 40px;
+  height: 40px;
+  border-width: 4px;
+}
+
+/* ─── WIZARD EXCLUDE CHIP ────────────────────────── */
+.exclude-chip-remove {
+  cursor: pointer;
+  margin-left: 6px;
+  opacity: 0.7;
+}
+.exclude-chip-remove:hover { opacity: 1; }
